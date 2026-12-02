@@ -1,6 +1,6 @@
 # PaperTrail contributor and agent guide
 
-Use [the project specification](ds_f26_project.md) for required behavior, allowed libraries, data structures, command syntax, and output. This guide sets the style for the C++ code and describes how to explain it during demo and viva prep.
+Use [the project specification](docs/ds_f26_project.md) for required behavior, allowed libraries, data structures, command syntax, and output. This guide sets the style for the C++ code and describes how to explain it during demo and viva prep.
 
 ## 1. Comments
 

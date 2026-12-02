@@ -1,7 +1,8 @@
 #ifndef PAPERTRAIL_LINE_TREE_H
 #define PAPERTRAIL_LINE_TREE_H
 
-#include "Basics.h"
+#include "HashMap.h"
+#include "Types.h"
 
 struct Line {
     Id id = 0;

@@ -1,4 +1,5 @@
 #include "PaperTrail.h"
+#include "DataStructures/Stack.h"
 #include <limits>
 
 bool alnum(char c) {
@@ -58,6 +59,27 @@ string trimmed(const string& text) {
     if (start == string::npos)
         return "";
     return text.substr(start, text.find_last_not_of(" \t\r\n") - start + 1);
+}
+
+int textLength(const string& text) {
+    int count = 0;
+    int remaining = 0;
+    for (unsigned char byte : text) {
+        // continuation bytes belong to the current utf8 character
+        if ((byte & 0xC0) == 0x80 && remaining > 0) {
+            --remaining;
+            continue;
+        }
+        ++count;
+        remaining = 0;
+        if (byte >= 0xC2 && byte <= 0xDF)
+            remaining = 1;
+        else if (byte >= 0xE0 && byte <= 0xEF)
+            remaining = 2;
+        else if (byte >= 0xF0 && byte <= 0xF4)
+            remaining = 3;
+    }
+    return count;
 }
 
 void tokens(const string& text, Array<string>& words) {

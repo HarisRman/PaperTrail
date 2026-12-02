@@ -3,9 +3,16 @@
 
 #include "DataStructures/Index.h"
 #include "DataStructures/LineTree.h"
+#include "DataStructures/Array.h"
+#include "DataStructures/Bloom.h"
+#include "DataStructures/CountingBloom.h"
+#include "DataStructures/Graph.h"
+#include "DataStructures/HashMap.h"
+#include "DataStructures/RingQueue.h"
+#include "DataStructures/Types.h"
 #include <iostream>
 
-const int documentLimit = 50;
+const int documentLimit = Graph::capacity;
 const int lineLimit = 5000;
 
 enum EditKind { InsertLine, DeleteLine, EditLine };
@@ -66,28 +73,6 @@ struct BinItem {
     string from;
 };
 
-struct Edge {
-    int slot;
-    int count;
-};
-
-struct Neighbors {
-    Array<Edge> out;
-    Array<Edge> in;
-};
-
-class Graph {
-    Neighbors adjacency[documentLimit];
-
-public:
-    const Array<Edge>& outgoing(int from) const { return adjacency[from].out; }
-    const Array<Edge>& incoming(int to) const { return adjacency[to].in; }
-    void change(int from, int to, int by);
-    bool cycle(int from, int to, Array<int>& path) const;
-    void preserveOrder(const Graph& old);
-    bool sameCounts(const Graph& other) const;
-};
-
 bool alnum(char c);
 bool allAlnum(const string& text);
 string lowercase(string text);
@@ -95,6 +80,7 @@ string extension(const string& name);
 bool number(const string& text, int& value);
 bool unsignedNumber(const string& text, Id& value);
 string trimmed(const string& text);
+int textLength(const string& text);
 void tokens(const string& text, Array<string>& words);
 void referencesIn(const string& text, Array<Reference>& refs);
 void referenceCounts(const string& text, Array<Reference>& result);

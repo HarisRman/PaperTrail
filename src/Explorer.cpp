@@ -1,4 +1,5 @@
 #include "PaperTrail.h"
+#include "DataStructures/StableSort.h"
 #include <iomanip>
 
 static string childPath(const Entry* parent, const string& name) {

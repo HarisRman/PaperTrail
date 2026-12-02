@@ -1,4 +1,6 @@
 #include "PaperTrail.h"
+#include "DataStructures/MinHeap.h"
+#include "DataStructures/StableSort.h"
 #include <cmath>
 #include <iomanip>
 

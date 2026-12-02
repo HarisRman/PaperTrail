@@ -1,7 +1,8 @@
 #ifndef PAPERTRAIL_INDEX_H
 #define PAPERTRAIL_INDEX_H
 
-#include "Basics.h"
+#include "Array.h"
+#include "Types.h"
 
 struct Posting {
     Id file = 0;

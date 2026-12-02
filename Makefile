@@ -1,18 +1,25 @@
 CXX ?= c++
 CXXFLAGS ?= -std=c++17 -Wall -Wextra -Wpedantic -O2
-SOURCES = main.cpp Console.cpp Explorer.cpp Text.cpp History.cpp SearchGraph.cpp Filters.cpp Diagnostics.cpp
-HEADERS = PaperTrail.h DataStructures/Basics.h DataStructures/LineTree.h DataStructures/Index.h
+BUILD_DIR = build
+SOURCES = $(addprefix src/,main.cpp Console.cpp Explorer.cpp Text.cpp History.cpp SearchGraph.cpp Filters.cpp Diagnostics.cpp)
+HEADERS = src/PaperTrail.h $(wildcard src/DataStructures/*.h)
 
-papertrail: $(SOURCES) $(HEADERS)
+.PHONY: all papertrail test clean
+all: papertrail
+papertrail: $(BUILD_DIR)/papertrail
+
+$(BUILD_DIR):
+	mkdir -p $@
+
+$(BUILD_DIR)/papertrail: $(SOURCES) $(HEADERS) | $(BUILD_DIR)
 	$(CXX) $(CXXFLAGS) $(SOURCES) -o $@
 
-.PHONY: clean
+$(BUILD_DIR)/structure-tests: src/Tests/Structures.cpp $(HEADERS) | $(BUILD_DIR)
+	$(CXX) $(CXXFLAGS) src/Tests/Structures.cpp -o $@
+
+test: $(BUILD_DIR)/papertrail $(BUILD_DIR)/structure-tests
+	"$(abspath $(BUILD_DIR)/structure-tests)"
+	sh src/Tests/Rubric.sh "$(abspath $(BUILD_DIR)/papertrail)"
+
 clean:
-	rm -f papertrail structure-tests
-
-.PHONY: test
-test: papertrail structure-tests
-	./structure-tests
-
-structure-tests: Tests/Structures.cpp $(HEADERS)
-	$(CXX) $(CXXFLAGS) Tests/Structures.cpp -o $@
+	rm -f $(BUILD_DIR)/papertrail $(BUILD_DIR)/structure-tests

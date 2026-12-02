@@ -1,5 +1,13 @@
 #include "../DataStructures/Index.h"
 #include "../DataStructures/LineTree.h"
+#include "../DataStructures/Array.h"
+#include "../DataStructures/Bloom.h"
+#include "../DataStructures/CountingBloom.h"
+#include "../DataStructures/HashMap.h"
+#include "../DataStructures/MinHeap.h"
+#include "../DataStructures/RingQueue.h"
+#include "../DataStructures/StableSort.h"
+#include "../DataStructures/Stack.h"
 #include <cassert>
 #include <iostream>
 
@@ -8,7 +16,7 @@ static void checkArray() {
     for (int i = 0; i < 100; ++i)
         values.push(i);
     values.insert(2, 500);
-    assert(values[1] == 1 && values[2] == 500 && values[3] == 2);
+    assert(values.get(1) == 1 && values.get(2) == 500 && values.get(3) == 2);
     values.remove(2);
     Array<int> copy = values;
     assert(values.pop() == 99 && copy.size() == 100);

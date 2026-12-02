@@ -1,4 +1,5 @@
 #include "PaperTrail.h"
+#include "DataStructures/Stack.h"
 
 Commit* PaperTrail::makeCommit(Commit* first, Commit* second, RingQueue<Operation>* ops) {
     Commit* commit = new Commit;
@@ -276,7 +277,7 @@ void PaperTrail::edit(const string& author, const string& command, int rank, con
         error("limit of 5000 lines per document reached");
         return;
     }
-    if (text.size() > 200) {
+    if (textLength(text) > 200) {
         error("line text is longer than 200 characters");
         return;
     }
